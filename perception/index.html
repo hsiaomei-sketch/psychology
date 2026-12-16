@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>眼見為憑？｜15 道知覺挑戰</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f2eb;color:#152b45;font:17px/1.55 system-ui,sans-serif;margin:auto;max-width:950px;padding:22px 18px}header,nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{letter-spacing:1px;font-weight:750}header b{background:#152b45;color:white;padding:6px 11px;border-radius:9px}small,footer{font-size:14px;color:#486073}h1{font-size:clamp(22px,3.2vw,32px);line-height:1.35;margin:10px 0}p{margin:6px 0}main{background:white;padding:clamp(14px,3vw,28px);border-radius:22px;box-shadow:0 6px 26px #1c344015;margin:16px 0}svg{display:block;width:100%;max-height:36vh;min-height:146px;margin:10px auto}button{color:inherit;font:inherit;font-weight:650;background:white;border:1.5px solid #b8c8d1;border-radius:13px;cursor:pointer;padding:12px;text-align:left}button:focus-visible{outline:3px solid #c76b29}button:disabled{cursor:default;opacity:1}button:enabled:hover{border-color:#096859;background:#edf9f5}.ans{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.ans b{display:inline-block;margin-right:8px;color:#52677b}.yes{background:#dcf5e9;border-color:#148168}.no{background:#fff0df;border-color:#ca762f}.next,.next:enabled:hover{background:#143550;color:white;border:0;padding:12px 22px}section{background:#f0f7f5;border-radius:14px;padding:14px;margin:14px 0}strong{color:#086858}#rail{display:flex;gap:5px;margin:14px 0}i{height:6px;flex:1;border-radius:6px;background:#d6dedf}nav{margin-top:13px}summary{cursor:pointer;font-weight:700}details{padding:12px 0;border-top:1px solid #dae2e5}footer{text-align:center}button[hidden]{display:none} @media(max-width:640px){body{padding:12px 9px;font-size:16px}.ans{grid-template-columns:1fr;gap:6px}button{padding:10px 12px}svg{max-height:none}header{font-size:14px}main{margin:10px 0}nav button{font-size:15px}}@media print{nav,button,footer{display:none}details{break-inside:avoid}main{box-shadow:none}}
+</style><header><div><b>CH 05</b>　心理學 ／ 知覺</div><span>眼見為憑？</span></header><div id="rail"></div><main id="app"></main><footer>課堂練習 ・ 不記名，答案只留在這一頁 ・ 重新整理會重來</footer>
+<script>
+const N='#172f4b',T='#008578',R='#ed663e',G='#bccbd4',Y='#ffca62',W='#fff',
+many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),
+c=(x,y,r,f=N)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"/>',
+box=(x,y,w,h,f,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'"/>',
+line=(d,s=N,k=5,f='none',dash='')=>'<path d="'+d+'" stroke="'+s+'" stroke-width="'+k+'" fill="'+f+'" stroke-dasharray="'+(dash||'none')+'"/>',
+tx=(x,y,t,f=N,z=26)=>'<text x="'+x+'" y="'+y+'" fill="'+f+'" font-size="'+z+'" font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle">'+t+'</text>',
+pair=f=>f(156,0)+f(484,1),
+grid=(n,col,f)=>many(n,i=>f(i,Math.floor(i/col),i%col)),
+round=(x,y,r,n,f)=>many(n,i=>f(x+r*Math.cos(i*2*Math.PI/n),y+r*Math.sin(i*2*Math.PI/n))),
+vase='M208 20 H432 Q438 38 401 45 Q370 57 373 77 L351 112 Q346 122 368 124 L365 135 L377 140 L369 149 L378 157 L375 178 Q374 190 356 194 Q360 218 410 227 L421 252 H219 L230 227 Q280 218 284 194 Q266 190 265 178 L262 157 L271 149 L263 140 L275 135 L272 124 Q294 122 289 112 L267 77 Q270 57 239 45 Q202 38 208 20 Z',
+tasks=[
+['兩個橘色圓，哪一個實際比較大？','左邊大|右邊大|一樣大',2,'大小對比','兩個橘圓的直徑都是 76 單位。旁邊的圓越小，中央的圓往往顯得越大。切回原圖，看看你還會不會被騙。',s=>pair((x,j)=>c(x,136,38,R)+(s?line('M'+(x-38)+' 136h76',N,3)+tx(x,213,'76'):round(x,136,j?87:60,j?6:10,(u,v)=>c(u,v,j?44:14,N)))),'左右兩個橘圓，周圍各有一圈不同大小的圓。'],
+['只數「橘色三角形」，一共有幾個？','4 個|5 個|6 個',1,'選擇性注意','第 1 排有 2 個，第 2、3、4 排各 1 個。你得同時篩選顏色和形狀，還要忽略橘色的圓與藍色的三角形。',s=>grid(32,8,(i,r,k)=>{let x=96+64*k,y=40+64*r,a=[1,6,10,20,31].includes(i);return (s&&a?c(x,y,29,'#ffe2a1'):'')+(a||i%3===0?line('M'+x+' '+(y-20)+'l21 37h-42Z','none',0,a?R:N):c(x,y,18,i%2?R:N))}),'四排混合顏色的圓與三角形。'],
+['有人看見花瓶，有人看見兩張側臉。哪裡變了？','圖形和背景互換|圖片旋轉了|輪廓放大了',0,'形象與背景','白色當主角時像花瓶，深色當主角時像兩張相對的臉。兩種看法共用同一條邊界，你先看到哪一個都可以。',s=>box(74,20,492,232,N,8)+line(vase,s?R:W,s?4:0,W)+(s?c(231,92,7,W)+c(409,92,7,W)+tx(320,165,'瓶',T):''),'白色中央輪廓與左右兩側深色區域。'],
+['兩塊背景中央的小灰方塊，實際上哪塊較亮？','右邊|一樣亮|左邊',1,'明暗對比','兩塊都使用相同的灰色。深色背景常讓灰色顯得更亮，淺色背景則相反。接起來看，中間沒有色差。',s=>(s?box(28,24,584,220,'#ddd'):box(28,24,292,220,'#222')+box(320,24,292,220,'#eee'))+box(130,90,s?380:88,88,'#888')+box(422,90,88,88,'#888'),'深淺背景上各有一個小灰色方塊。'],
+['只改變圓點的間距，最容易把它們看成幾組？','2 組|4 組|3 組',2,'接近法則','12 個點的顏色與形狀相同。每 4 個靠得近，組與組的間隔比較寬，大腦容易把鄰近的點歸在一起。',s=>many(3,i=>(s?box(47+200*i,62,146,146,'#b6eee0',24):'')+grid(4,2,(j,r,k)=>c(92+200*i+k*56,107+r*56,18))),'十二個相同的點，間距有大有小。'],
+['圓和方塊上下左右等距。依形狀分組，會形成什麼？','一條條直欄|一排排橫列|一條條斜線',0,'相似法則','每一欄都是同樣的形狀。間距相同時，形狀相似的元素容易被看成一組。',s=>many(8,i=>(s?box(85+i*60,15,50,240,i%2?'#ffead4':'#d8f1ef',18):'')+many(4,j=>i%2?box(93+60*i,28+60*j,34,34,N,2):c(110+60*i,45+60*j,17))),'八欄等距排列的圓和方塊。'],
+['明明缺了幾段線，卻仍看得出一顆星。這是哪個法則？','接近法則|封閉法則|相似法則',1,'封閉法則','大腦會替缺口補上合理的邊界。圖解用橘線補回缺少的部分，看看是否跟你想像的一致。',s=>{let d='M320 14L355 95L444 101L375 160L396 247L320 200L244 247L265 160L196 101L285 95Z';return (s?line(d,R,9):'')+line(d,N,10,'none','59 31')},'由不連續線段構成的五角星外框。'],
+['從 A 沿最平順的路穿過交叉點，會到哪裡？','右上角的 B|左下角的 D|右下角的 C',2,'良好連續法則','沿原來的方向走，A 接 C，D 接 B。即使兩條線交叉，我們也常順著平滑的方向追蹤，避免突然轉彎。',s=>line('M98 215 Q320 215 542 55',N,9)+line('M98 55 Q320 55 542 215',s?R:N,9)+tx(68,65,'A')+tx(571,65,'B')+tx(571,225,'C')+tx(68,225,'D'),'左上 A、左下 D、右上 B、右下 C，兩條曲線交叉。'],
+['三張圓形貼紙疊在一起。哪一張在最上面？','橘色 A|綠色 B|深藍色 C',0,'重疊線索','A 的外圈完整，B 和 C 的邊緣都被它遮住。輪廓在哪裡中斷，是判斷前後位置的重要線索。',s=>c(226,109,88,T)+c(414,109,88,N)+c(320,174,88,R)+tx(202,110,'B',W,34)+tx(438,110,'C',W,34)+tx(320,188,'A',W,34)+(s?c(320,174,83,Y)+tx(320,188,'A',N,34):''),'三張標有 A、B、C 的貼紙部分重疊。'],
+['兩條鐵軌明明平行，畫面中哪個線索讓你看出遠近？','兩側顏色不同|兩條線往遠方靠攏|鐵軌中間突然中斷',1,'直線透視','平行的軌道在畫面上越往遠處越靠近。把線延長，就能找到它們指向的消失點。',s=>box(15,12,610,69,'#c6e4f4')+box(15,81,610,180,'#e6ecd2')+line('M82 260L286 80M558 260L354 80',N,8)+(s?line('M286 80L320 50L354 80',R,5,'none','8 4')+c(320,50,9,R):''),'兩條深色軌道從畫面下方延伸到地平線。'],
+['兩顆球在現實中一樣大。只看圖中的大小，哪顆像是離你較遠？','左邊的 A 球|兩顆一樣遠|右邊的 B 球',2,'相對大小','相同大小的球，離你越遠，投射在眼睛裡的影像就越小。若不知道實物是否同樣大，光看圖就不一定能判斷。',s=>pair((x,j)=>{let r=j?32:78;return c(x,119,r,T)+c(x-r*.35,119-r*.4,r*.18,'#a2e6da')+tx(x,236,j?'B':'A')+(s?line('M'+(x-r)+' 119h'+2*r,Y,5):'')}),'圖中 A 球影像較大，B 球影像較小。'],
+['同一扇門從關著到推開，仍知道它是長方形。這是什麼現象？','形狀恆常性|顏色恆常性|大小對比',0,'形狀恆常性','門轉開後，畫面上的輪廓變窄、變斜。你仍知道門板的形狀沒有改變，改變的是觀看角度。',s=>pair((x,j)=>box(x-76,28,152,212,N,4)+box(x-66,38,132,202,'#d6ebed')+(j?line('M418 38L512 14V260L418 240Z',s?R:T,4,T):box(90,38,132,202,T))+c(x+(j?10:44),144,8,Y)+(s&&j?line('M418 38H550V240H418Z',R,4,'none','10 6'):'')),'左圖是關著的門，右圖是同一扇門打開後的樣子。'],
+['中間的符號，在兩排看起來像不同的字。最可能是什麼原因？','線條粗細不同|前後文影響判讀|兩排符號互為鏡像',1,'脈絡與預期','第一排讓人預期看到 B，第二排讓人預期看到 13。遮住兩側，就能看出中央用的是同一組筆畫。',s=>many(2,j=>{let y=78+j*118;return line('M296 '+(y-37)+'v74m10 -74h15c41 0 41 37 0 37h-12h14c43 0 43 37 0 37h-17',N,7)+(s?box(280,y-50,5,100,R):tx(177,y+24,j?'12':'A',N,68)+tx(463,y+24,j?'14':'C',N,68))}),'上排左右是 A 和 C，下排左右是 12 和 14，中間各有一個模糊符號。'],
+['只量兩條水平主線，不算兩端斜線。哪一條比較長？','上面長|下面長|兩條等長',2,'繆勒－萊爾錯覺','主線都從同一個位置開始和結束。斜線方向可能改變長度感。把兩端對齊來看，兩條線就一樣長。',s=>line('M160 74H480M160 198H480',N,7)+(s?line('M160 30V240M480 30V240',R,4,'none','9 5'):line('M105 32L160 74L105 116M535 32L480 74L535 116M215 156L160 198L215 240M425 156L480 198L425 240',N,7)),'上下兩條水平線，兩端的斜線方向相反。'],
+['最後一關！咖啡館牆上的灰色橫縫是平行的嗎？','全部平行|往右越來越靠近|每條都是彎的',0,'咖啡館牆錯覺','黑白磁磚上下錯開，可能讓橫縫看起來歪斜。拿掉磁磚後，灰線仍在原位，每一條都水平而且等距。',s=>'<defs><clipPath id="wall"><rect x="32" y="15" width="576" height="239"/></clipPath></defs><g clip-path="url(#wall)">'+many(6,r=>(s?'':many(14,j=>box(-24+48*j+(r%2)*16,15+40*r,48,38,j%2?'#111':W)))+box(32,53+40*r,576,2,'#888'))+'</g>','六排黑白交錯的磁磚，中間有細灰色橫縫。']
+];
+for(const [i,j] of [[2,1],[5,2],[7,0],[9,0],[12,2],[14,1]]){
+ const item=tasks[i], options=item[1].split('|'), k=item[2];[options[j],options[k]]=[options[k],options[j]];item[2]=j;item[1]=options.join('|')
+}
+const app=document.getElementById('app'),rail=document.getElementById('rail'),abc='ABC'
+let idx=0,answers=[],reveal=false,review=false
+const right=i=>answers[i]===tasks[i][2], total=()=>answers.filter((_,i)=>right(i)).length,
+image=(i,v)=>'<svg viewBox="0 0 640 274" role="img" aria-label="'+tasks[i][6]+(v?'（圖解）':'')+'">'+tasks[i][5](v)+'</svg>'
+function draw(){
+let [title,opts,key,concept,explain]=tasks[idx],a=answers[idx],done=a!==undefined
+rail.innerHTML=many(15,j=>'<i style="background:'+(j===idx?N:answers[j]===undefined?'':right(j)?T:R)+'"></i>')
+app.innerHTML='<div class="flex"><strong>'+(review?'回顧 ・ ':'')+'第 '+(idx+1)+' / 15 題</strong><small>答對 '+total()+' 題</small></div><h1>'+title+'</h1><div id="art">'+image(idx,reveal)+'</div><div class="ans">'+opts.split('|').map((t,j)=>'<button '+(done?'disabled':'')+' class="'+(!done?'':j===key?'yes':j===a?'no':'')+'" onclick="answer('+j+')"><b>'+abc[j]+'</b>'+t+(!done?'':j===key?' ✓':j===a?' ✕':'')+'</button>').join('')+'</div><div aria-live="polite">'+(done?'<section><strong>'+(right(idx)?'答對了！':'答案是 '+abc[key]+'　'+opts.split('|')[key]+'。')+'　'+concept+'</strong><p>'+explain+'</p></section>':'<p><small>先憑直覺選一個答案，選完就能看圖解。</small></p>')+'</div><nav>'+(done?'<button id="swap" onclick="toggle()">'+(reveal?'切回原圖':'看圖解')+'</button><button class="next" onclick="advance()">'+(review?'回到成績單':idx===14?'看成績單':'下一題 →')+'</button>':'')+'</nav>'
+}
+function toggle(){reveal=!reveal;document.getElementById('art').innerHTML=image(idx,reveal);document.getElementById('swap').textContent=reveal?'切回原圖':'看圖解'}
+function answer(j){if(answers[idx]!==undefined)return;answers[idx]=j;reveal=true;draw()}
+function go(i,r=false){idx=i;review=r;reveal=r;draw();window.scrollTo(0,0)}
+function advance(){if(review||idx===14)finish();else go(idx+1)}
+function finish(){
+rail.innerHTML='';app.innerHTML='<strong>完成挑戰！</strong><h1>答對 '+total()+' / 15 題　·　'+Math.round(total()/15*100)+' 分</h1><p>選一題回看，和同學分享哪個線索改變了你的判斷。</p><nav><button onclick="window.print()">列印成績單</button><button class="next" onclick="answers=[];go(0)">再玩一次</button></nav><section>這是知覺概念練習，分數只反映這次作答。即使知道正解，眼睛仍可能看到錯覺。</section>'+tasks.map(([q,o,k,n,e],i)=>'<details><summary style="color:'+(right(i)?'#076458':'#a53f17')+'">'+(right(i)?'✓':'✕')+'　第 '+(i+1)+' 題　'+n+'</summary><p>'+q+'</p><p>你選了 '+abc[answers[i]]+'　｜　答案 '+abc[k]+'　'+o.split('|')[k]+'</p><p>'+e+'</p><button onclick="go('+i+',true)">回看圖解</button></details>').join('');window.scrollTo(0,0)}
+go(0)
+</script></html>
